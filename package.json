@@ -1,0 +1,10 @@
+{
+  "name": "portfolio-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test tests/logic.test.js tests/content.test.js",
+    "test:browser": "node tests/browser.mjs"
+  }
+}
