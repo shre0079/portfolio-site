@@ -13,7 +13,7 @@ test('resume facts are in the static HTML, readable without JavaScript', () => {
 });
 test('no phone number is published', () => assert.ok(!/tel:|(?<!\d)[6-9]\d{4}\s?\d{5}(?!\d)/.test(html + js)));
 test('skills with no evidence are listed, not shown as empty table rows', () => {
-  for (const [row] of html.match(/<table[\s\S]*<\/table>/)[0].matchAll(/<tr\b[\s\S]*?<\/tr>/g)) if (/<td\b/.test(row)) assert.ok(/used|certified/.test(row), row.slice(0, 120));
+  for (const [row] of html.match(/<table[\s\S]*<\/table>/)[0].matchAll(/<tr\b[\s\S]*?<\/tr>/g)) if (/<td\b/.test(row)) assert.ok(/used|certified|course completed/.test(row), row.slice(0, 120));
 });
 test('404 page works from any depth', () => { const h = readFileSync('404.html', 'utf8'); assert.ok(!/(?:src|href)="(?!\/|https:|data:)/.test(h)); });
 test('no regex lookbehind (breaks Safari before 16.4)', () => assert.ok(!/\(\?<[!=]/.test(js)));
@@ -24,6 +24,8 @@ test('links: real targets, safe new tabs, no placeholder', () => {
 });
 test('CKA is presented as a Coursera course, never as a certification', () => {
   assert.ok(!/CKA certified|Certified Kubernetes|Pearson/i.test(html + js));
+  assert.match(html, /class="sub">AWS Certified Solutions Architect\. Completed CKA \(Kubernetes administrator\) coursework on Coursera\./);
+  assert.match(html, /<th scope="row">Kubernetes <span class="cert-note">CKA course completed</);
   assert.match(html, /<li><b>Kubernetes Administrator \(CKA\) course<\/b><span>Coursera<\/span>.*131ECNX03C02/);
 });
 test('no frameworks, no third-party requests, local files exist', () => {
