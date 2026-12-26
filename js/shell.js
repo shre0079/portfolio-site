@@ -26,7 +26,7 @@ const OUTPUT = new Map(Object.entries({
   ls: () => ({ lines: ['about.txt  skills.txt  resume.pdf'] }),
   'cat about.txt': () => ({ lines: [
     'Backend engineer working on distributed systems and cloud infrastructure.',
-    'AWS Solutions Architect and CKA certified.',
+    'AWS Certified Solutions Architect.',
     'B.Tech Computer Science, Bennett University, class of 2028.'] }),
   'cat skills.txt': () => ({ lines: [
     'Java, Python, Bash, JavaScript', 'Spring Boot, FastAPI',

@@ -8,7 +8,7 @@ const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, 
 test('resume facts are in the static HTML, readable without JavaScript', () => {
   for (const s of ['Shreyash Mishra', 'Caudal AI', 'Software Engineer Fellow', 'TerminalBench-2', 'Harbor', 'Novas Arc', 'Software Engineer Intern', 'Hyderabad',
     'July 2026', 'Aug 2026', 'Sep 2025', 'Dec 2025', '100%', 'zero-downtime', 'Distributed LLM Inference Network', 'Internship Discovery Pipeline', 'ML Compute Marketplace',
-    '27-node', '22 skill groups', 'ZeroMQ', 'Spring Boot', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Redis', 'Kafka', '200+', 'AWS Solutions Architect', 'Certified Kubernetes Administrator',
+    '27-node', '22 skill groups', 'ZeroMQ', 'Spring Boot', 'FastAPI', 'PostgreSQL', 'MongoDB', 'Redis', 'Kafka', '200+', 'AWS Solutions Architect', 'Kubernetes Administrator (CKA) course',
     'University of Virginia', 'Bennett University', '2028']) assert.ok(text.includes(s), s);
 });
 test('no phone number is published', () => assert.ok(!/tel:|(?<!\d)[6-9]\d{4}\s?\d{5}(?!\d)/.test(html + js)));
@@ -22,7 +22,10 @@ test('links: real targets, safe new tabs, no placeholder', () => {
   for (const [a] of html.matchAll(/<a\b[^>]*>/g)) { assert.ok(!/href="#?"/.test(a), a); if (/_blank/.test(a)) assert.match(a, /noopener/); }
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(html.includes(`id="${id}"`), id);
 });
-test('the CKA entry does not link to a Coursera page', () => assert.ok(!html.includes('131ECNX03C02')));
+test('CKA is presented as a Coursera course, never as a certification', () => {
+  assert.ok(!/CKA certified|Certified Kubernetes|Pearson/i.test(html + js));
+  assert.match(html, /<li><b>Kubernetes Administrator \(CKA\) course<\/b><span>Coursera<\/span>.*131ECNX03C02/);
+});
 test('no frameworks, no third-party requests, local files exist', () => {
   assert.ok(!/<script[^>]+src="https?:|<link[^>]+rel="(stylesheet|preconnect)"[^>]+https?:/.test(html)); assert.ok(!/url\(["']?https?:|@import/.test(css)); assert.ok(!/from ['"]https?:|\bfetch\(/.test(js));
   for (const [, f] of html.matchAll(/(?:src|href)="((?:assets|js)\/[^"]+|style\.css|script\.js)"/g)) assert.ok(existsSync(f), f);
