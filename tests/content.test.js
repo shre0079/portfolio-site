@@ -43,3 +43,4 @@ test('metadata points at the real domain and the og image exists', () => {
 test('untrusted text never becomes markup', () => assert.ok(!/insertAdjacentHTML|document\.write|\beval\(/.test(js)));
 test('motion can be turned off', () => assert.match(css, /prefers-reduced-motion/));
 test('Novas Arc work names AWS and Docker, matching the skills table', () => assert.ok(text.includes('Architected AWS CI/CD pipelines using Docker, automating build and test workflows and reducing manual deployment effort by 100%.')));
+test('Novas Arc work names EC2', () => assert.ok(text.includes('Optimized resource allocation by right-sizing EC2 instances and other resources, resulting in measurable monthly cost savings.')));
